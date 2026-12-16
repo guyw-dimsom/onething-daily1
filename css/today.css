@@ -1,0 +1,159 @@
+/* Value in Action - 화면 A: 오늘의 기록 (.today-* 전용) */
+.today { min-width: 0; }
+
+/* 날짜 | 나의 핵심 가치 줄 */
+.today-head { margin-bottom: 18px; }
+.today-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--blue);
+}
+.today-date-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+.today-date-input {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.today-date-korean {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.today-sep { color: var(--blue); font-weight: 700; }
+.today-core-wrap {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.today-core-label {
+  flex: none;
+  font-weight: 800;
+  color: var(--navy);
+}
+.today-core-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1.5px solid var(--navy);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.today-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+.today-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  color: var(--navy);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.today-badge[hidden] { display: none; }
+.today-badge.is-future { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.today-progress {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.today-progress-text {
+  flex: none;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.today-progress-bar { flex: 1; display: flex; gap: 3px; min-width: 0; }
+.today-progress-seg {
+  flex: 1;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.today-progress-seg.is-done { background: var(--blue); }
+
+/* 질문 */
+.today-q { margin-bottom: 20px; }
+.today-q-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.today-textarea {
+  display: block;
+  width: 100%;
+  min-height: 88px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1.5px solid var(--navy);
+  border-radius: 0;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 1.6em, var(--line) 1.6em, var(--line) calc(1.6em + 1px));
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem; /* 16px 이상: iOS 확대 방지 */
+  line-height: 1.6;
+  resize: vertical;
+}
+
+/* 저장 */
+.today-save { width: 100%; min-height: 52px; font-size: 1.0625rem; }
+.today-message {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.today-message.is-visible { display: block; }
+.today-message.is-ok {
+  background: #EAF1F9;
+  border: 1px solid var(--blue);
+  color: var(--navy);
+}
+.today-message.is-error {
+  background: #FBEAEA;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+/* 모바일: 두 줄(날짜 / 핵심 가치) */
+@media (max-width: 480px) {
+  .today-sep { display: none; }
+  .today-core-wrap { flex-basis: 100%; }
+  .today-date-wrap { width: 100%; }
+}
